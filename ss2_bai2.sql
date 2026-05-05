@@ -1,0 +1,22 @@
+CREATE DATABASE ss2_bai2;
+USE ss2_bai2;
+
+CREATE TABLE customers (
+    customer_id INT PRIMARY KEY AUTO_INCREMENT,
+    full_name VARCHAR(100),
+    email VARCHAR(100),
+    age INT 
+);
+
+ALTER TABLE customers
+MODIFY COLUMN full_name VARCHAR(100) NOT NULL;
+
+ALTER TABLE customers
+MODIFY COLUMN email VARCHAR(100) NOT NULL;
+
+ALTER TABLE customers
+MODIFY COLUMN age INT NOT NULL;
+
+ALTER TABLE customers
+ADD CONSTRAINT CK_customers_age
+CHECK (age BETWEEN 1 AND 120);
